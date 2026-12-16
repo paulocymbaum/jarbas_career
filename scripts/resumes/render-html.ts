@@ -115,6 +115,7 @@ export function renderResumeHtml(contact: ResumeContact, doc: ProfileCvDocument)
   const location = [contact.city, contact.country].filter(Boolean).join(", ");
   const contactParts = [
     `<span>${escapeHtml(contact.email)}</span>`,
+    contact.phone ? `<span>${escapeHtml(contact.phone)}</span>` : "",
     location ? `<span>${escapeHtml(location)}</span>` : "",
     contact.portfolioUrl
       ? `<span><a href="${escapeHtml(contact.portfolioUrl)}">${escapeHtml(

@@ -32,6 +32,7 @@ import {
   type QualitativeJson,
 } from "./lib/qualitative.js";
 import { renderCvPdf } from "./lib/pdf.js";
+import { buildFields } from "./lib/fields.js";
 import { firstHeadingTitle, renderQaPageHtml } from "./lib/page-html.js";
 import type { JdJson } from "./lib/types.js";
 
@@ -212,7 +213,7 @@ function cmdQualitative(dirName: string, args: GlobalArgs): void {
     `Reviewer persona: ${REVIEWER_PERSONA.label} — grade from the hiring side, as the screener who owns the shortlist.`,
   );
   for (const criterion of QUALITATIVE_CRITERIA) {
-    console.info(`  ${"★".repeat(criterion.weight)} ${criterion.label} — grade 0–100 with evidence`);
+    console.info(`  ${"★".repeat(criterion.weight)} ${criterion.label} — id: ${criterion.id} — grade 0–100 with evidence`);
   }
   console.info(
     "Next: read cv.md against the rubric, fill each score + evidence honestly, then re-run: npm run jd -- score",
@@ -320,14 +321,20 @@ async function cmdDeliver(dirName: string, args: GlobalArgs): Promise<void> {
   const cvDestination = path.join(root, DELIVERY_CV_DIR, `${fileBaseName}.md`);
   const cvPdfDestination = path.join(root, DELIVERY_CV_DIR, `${fileBaseName}.pdf`);
   const coverLetterDestination = path.join(root, DELIVERY_COVER_LETTER_DIR, `${fileBaseName}.md`);
+  const coverLetterPdfPath = path.join(dir, "cover-letter.pdf");
+  const coverLetterPdfDestination = path.join(root, DELIVERY_COVER_LETTER_DIR, `${fileBaseName}.pdf`);
 
   writeText(cvDestination, fs.readFileSync(cvPath, "utf-8"));
   fs.copyFileSync(pdfPath, cvPdfDestination);
   writeText(coverLetterDestination, fs.readFileSync(coverLetterPath, "utf-8"));
+  // cover letter também em PDF — formulários exigem pdf/doc/txt; o padrão de envio é pdf
+  await renderCvPdf(fs.readFileSync(coverLetterPath, "utf-8"), coverLetterPdfPath);
+  fs.copyFileSync(coverLetterPdfPath, coverLetterPdfDestination);
 
   console.info(`Delivered CV:           ${cvDestination}`);
   console.info(`Delivered CV PDF:       ${cvPdfDestination}`);
   console.info(`Delivered cover letter: ${coverLetterDestination}`);
+  console.info(`Delivered cover letter PDF: ${coverLetterPdfDestination}`);
 }
 
 
@@ -378,6 +385,8 @@ Commands:
                  to a styled static HTML page next to it.
   deliver <dir>  Copy cv.md + cv.pdf + cover-letter.md to applications/CV/ and
                  applications/COVER LETTER/ as "<ROLE> - <COMPANY>.*" (PASS only).
+  fields <dir>   [--profile <slug>] Build one-by-one application form fields
+                 (fields.json + fields.md) from the recruitment toolkit.
 
 Global flags:
   --applications-dir <path>   Override the applications root (default: applications/).
@@ -407,12 +416,19 @@ async function main(): Promise<void> {
     case "match":
     case "gate":
     case "qualitative":
+    case "fields":
     case "score":
     case "pdf":
     case "html":
     case "deliver": {
       const dirName = positional[0];
       if (!dirName) throw new Error(`${command} requires an application folder name`);
+      if (command === "fields") {
+        const profile = (args as any).profile ?? "ai-engineer";
+        const dir = resolveApplicationDir(args, dirName);
+        await buildFields(dir, profile);
+        return;
+      }
       if (command === "match") cmdMatch(dirName, args);
       else if (command === "gate") cmdGate(dirName, args);
       else if (command === "qualitative") cmdQualitative(dirName, args);

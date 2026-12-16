@@ -36,7 +36,15 @@ export function decodeHtmlEntities(text: string): string {
 }
 
 export function htmlToText(html: string): string {
-  const withoutChrome = html
+  // Aggregator pages append OTHER postings (company profiles, similar jobs) to
+  // the listing page — everything after these markers is not part of the JD.
+  const scoped = html
+    .replace(/View company Jobs posted:[\s\S]*$/i, " ")
+    .replace(/id="similar-jobs"[\s\S]*$/i, " ")
+    .replace(/Similar jobs? (in|near|to)[^<]{0,60}:[\s\S]*$/i, " ")
+    .replace(/NOT YOUR TECH STACK\?[\s\S]*$/i, " ");
+
+  const withoutChrome = scoped
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<(script|style|noscript|template|svg|head|nav|header|footer|aside)[\s\S]*?<\/\1>/gi, " ")
     .replace(/<(br|hr)\s*\/?>/gi, "\n")
@@ -45,11 +53,18 @@ export function htmlToText(html: string): string {
 
   const decoded = decodeHtmlEntities(withoutChrome);
 
-  return decoded
+  const lines = decoded
     .split(/\r?\n/)
     .map((line) => line.replace(/[ \t\u00a0]+/g, " ").trim())
-    .filter((line) => line.length > 0)
-    .join("\n");
+    .filter((line) => line.length > 0);
+
+  // Text-level scope: aggregator pages keep OTHER postings after these markers
+  // (the raw HTML wraps them in tags, so the cut only works here).
+  const endMarkers = [/^View company Jobs posted:/i, /^Similar jobs?/i, /^NOT YOUR TECH STACK/i];
+  const endIdx = lines.findIndex((line) => endMarkers.some((m) => m.test(line)));
+  const scopedLines = endIdx === -1 ? lines : lines.slice(0, endIdx);
+
+  return scopedLines.join("\n");
 }
 
 export function isHttpUrl(value: string): boolean {

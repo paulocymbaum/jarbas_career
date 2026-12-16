@@ -29,6 +29,9 @@ const FLAGS: Record<string, FlagSetter> = {
   "--company": (args, value) => {
     args.company = value;
   },
+  "--profile": (args, value) => {
+    (args as any).profile = value;
+  },
 };
 
 export type ParsedInvocation = { args: GlobalArgs; positional: string[] };

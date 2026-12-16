@@ -139,6 +139,7 @@ Suggested flow: `harness-quality` → `interview` → `deploy-setup`.
 - [AGENT-SEO.md](./AGENT-SEO.md) — AI-agent / crawler SEO strategy for `/freelance`
 - [ANALYTICS.md](./ANALYTICS.md) — Umami visitor-event tracking: wiring, event taxonomy, dashboard recipes
 - [DATA-EXTRACTION.md](./DATA-EXTRACTION.md) — how deploy (Vercel) + structured data + Umami analytics make the site machine-readable for agents
+- [AUTOMATION.md](./AUTOMATION.md) — the full job-search & application automation: jobscout discovery → ATS-gated tailoring → form filling & submission, plus the prompt inventory
 
 ## Project structure
 

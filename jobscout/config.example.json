@@ -1,0 +1,230 @@
+{
+  "freshnessDays": 7,
+  "currency": "USD",
+  "minSalary": 40000,
+  "maxItemsPerSource": 120,
+  "uiCrawlTop": 8,
+  "uiHeadless": true,
+  "regions": {
+    "allow": [
+      "worldwide",
+      "anywhere",
+      "global",
+      "latam",
+      "latin america",
+      "south america",
+      "americas",
+      "brazil",
+      "gmt-3",
+      "utc-3",
+      "portuguese",
+      "argentina",
+      "mexico",
+      "colombia",
+      "chile",
+      "uruguay",
+      "peru",
+      "costa rica",
+      "panama"
+    ],
+    "deny": [
+      "united states only",
+      "us only",
+      "us citizens only",
+      "european union citizens only",
+      "onsite only"
+    ],
+    "countryRestrictive": [
+      "united states",
+      "us",
+      "u.s.",
+      "usa",
+      "canada",
+      "united kingdom",
+      "uk only",
+      "germany",
+      "london",
+      "new york",
+      "san francisco",
+      "seattle",
+      "boston",
+      "australia",
+      "singapore",
+      "tel aviv",
+      "dubai"
+    ]
+  },
+  "roleKeywords": [
+    "ai engineer",
+    "llm",
+    "rag",
+    "agent",
+    "ai automation",
+    "machine learning",
+    "genai",
+    "generative",
+    "applied ai",
+    "forward deployed",
+    "solutions engineer",
+    "product engineer",
+    "full stack",
+    "full-stack",
+    "frontend",
+    "backend",
+    "senior software",
+    "staff engineer",
+    "founding engineer",
+    "nlp",
+    "evals"
+  ],
+  "profileKeywords": {
+    "ai-engineer": [
+      "ai engineer",
+      "llm",
+      "llm engineer",
+      "rag",
+      "agent",
+      "ai agents",
+      "agentic",
+      "genai",
+      "generative ai",
+      "applied ai",
+      "ai automation",
+      "llm ops",
+      "evals",
+      "prompt",
+      "nlp",
+      "machine learning engineer",
+      "ai integration",
+      "forward deployed",
+      "solutions engineer",
+      "applied scientist",
+      "research engineer"
+    ],
+    "fullstack-engineer": [
+      "full stack",
+      "full-stack",
+      "fullstack",
+      "frontend",
+      "front end",
+      "backend",
+      "back end",
+      "react",
+      "typescript",
+      "node",
+      "flutter",
+      "dart",
+      "senior software engineer",
+      "software engineer",
+      "web engineer",
+      "staff engineer",
+      "api",
+      "solutions engineer",
+      "developer",
+      "senior software",
+      "staff software"
+    ],
+    "product-engineer": [
+      "product engineer",
+      "founding engineer",
+      "product-minded",
+      "mvp",
+      "0 to 1",
+      "startup engineer",
+      "technical product",
+      "product & engineering",
+      "ai product",
+      "software engineer",
+      "full stack",
+      "full-stack",
+      "product solutions",
+      "founder",
+      "entrepreneur",
+      "gtm engineering",
+      "product"
+    ]
+  },
+  "excludeKeywords": [
+    "seniority: internship",
+    "unpaid",
+    "equity only",
+    "commission only",
+    "on-site only",
+    "onsite required",
+    "hourly $5",
+    "data annotation",
+    "designer",
+    "ux/ui",
+    "design"
+  ],
+  "sources": {
+    "remoteok": true,
+    "remotive": true,
+    "wwr": [
+      "remote-programming-jobs",
+      "remote-dev-productivity-jobs"
+    ],
+    "greenhouse": [
+      "your-company-1",
+      "your-company-2"
+    ],
+    "lever": [],
+    "ashby": [
+      "your-company-1"
+    ],
+    "linkedin": {
+      "keywords": [
+        "react",
+        "python",
+        "ai engineer",
+        "full stack"
+      ],
+      "location": "Brazil",
+      "maxPages": 1,
+      "keywordsPerRun": 2,
+      "easyApply": true
+    },
+    "hn": {
+      "month": null
+    },
+    "workingnomads": true,
+    "serper": {
+      "key": "YOUR_SERPER_API_KEY",
+      "queries": [
+        "site:job-boards.greenhouse.io \"remote\" (\"react\" OR \"python\") \"full-time\"",
+        "site:job-boards.greenhouse.io \"remote\" (\"ai engineer\" OR \"llm\" OR \"machine learning\")",
+        "site:jobs.ashbyhq.com \"remote\" (\"react\" OR \"python\" OR \"typescript\")"
+      ],
+      "location": "Brazil"
+    },
+    "findwork": {
+      "key": "YOUR_FINDWORK_API_KEY",
+      "searches": [
+        "react",
+        "python"
+      ]
+    }
+  },
+  "candidate": {
+    "name": "Your Name",
+    "base": "Your City, Country (UTC−3)",
+    "workAuthorization": "Describe your work authorization (e.g. citizen — no sponsorship needed for local/LATAM roles)",
+    "salaryExpectation": "Your floor and range, e.g. USD 30-40/hour",
+    "targets": "remote roles paid in USD, hireable from your base region"
+  },
+  "planner": {
+    "minScore": 45,
+    "uiCrawlMinScore": 35,
+    "minSalary": 72800
+  },
+  "network": {
+    "proxy": null,
+    "debounceMs": 2000,
+    "jitterMs": 1500
+  },
+  "ratePolicy": {
+    "floorHourlyUSD": 35,
+    "floorAnnualUSD": 72800,
+    "ceiling": "none"
+  }
+}
