@@ -503,7 +503,7 @@ function buildGeneralSections(
     .join(", ");
   const topAchievement =
     site.experience[0]?.highlights[0] ??
-    "Built AI-driven products that reduced production time from hours to seconds while improving reliability and user engagement.";
+    "Shipped AI-driven products with measurable reliability and delivery improvements.";
 
   const coverLetter = `Dear Hiring Manager,
 

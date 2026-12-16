@@ -191,7 +191,7 @@ Copy them out (email, ATS upload, Drive) rather than committing them.
 - Cut AI-slop: no "passionate", "results-driven", "dynamic professional",
   "leverage synergies", "excited to announce". No exclamation marks.
 - Bullets: verb-first, concrete artifact, measurable outcome when the data exists
-  ("Cut lesson generation from hours to seconds with LangGraph pipelines").
+  ("Cut report generation from hours to minutes with background workers").
 - ATS-safe formatting: no tables, columns, images, icons, headers/footers-only
   content, or exotic unicode beyond standard accents/punctuation.
 - Match the JD's language for the same concept (their noun, your evidence).

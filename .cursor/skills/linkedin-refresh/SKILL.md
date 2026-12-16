@@ -136,7 +136,7 @@ what closes the loop next time.
 - The repo's resume variants target different roles
   (`PROFILE_ROLE_TARGETS`). Decide with the user which one the LinkedIn profile
   should lead with (the headline decides) — or state the assumption in the doc.
-- Metrics from the old profile (e.g. the churn-reduction number) stay only if
+- Metrics from the old profile (e.g. a retention metric) stay only if
   the CV still supports them; otherwise flag, don't delete silently.
 - The suggestions document is committed. That's fine — the snapshot it quotes is
   already in the repo. Never add data from outside these sources.
