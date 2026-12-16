@@ -127,7 +127,7 @@ actions, in order:
 3. **Upwork profile** (already curated in the recruitment pack): mirror the services one-liners.
 4. **Directories/communities** where clients ask for professionals: Concierge-style AI dev
    directories, Brazilian freelance registries, local tech directories (Your City).
-5. **Citation-worthy artifacts**: the MCP/Pixelanea/Praxis repos get a one-line "Hire the author"
+5. **Citation-worthy artifacts**: your flagship open-source repos get a one-line "Hire the author"
    footer linking `/freelance` — repos are the strongest third-party corroboration you control.
 
 > Consistency rule: the same name, title, timezone, and contact everywhere. Agents reconcile

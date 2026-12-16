@@ -43,7 +43,7 @@
 | `client_error` | ✅ | ✅ | |
 | `element_click` (auto) | ✅ everything | ✅ everything (`freelance-*` analytics_ids) | the workhorse — both pages fully covered here |
 | `showcase_select` / media prev-next | — | ❌ only auto `element_click` | no semantic event for showcase interaction |
-| `profile_deep_link`, `skills_drawer_open`, `article_open`, `project_readme_open`, `filter_change`, `praxis_project_click` | ✅ | — | recruiter-page features |
+| `profile_deep_link`, `skills_drawer_open`, `article_open`, `project_readme_open`, `filter_change`, `demo_project_click` | ✅ | — | recruiter-page features |
 
 ### Auto `element_click` analytics_ids
 

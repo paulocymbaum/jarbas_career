@@ -11,8 +11,8 @@ import type {
   UpworkSyncState,
 } from "./types.js";
 
-const EXPERIENCE_MARKER_PREFIX = "portfolio-cv:experience:";
-const PROJECT_MARKER_PREFIX = "portfolio-cv:project:";
+const EXPERIENCE_MARKER_PREFIX = "jarbas_career:experience:";
+const PROJECT_MARKER_PREFIX = "jarbas_career:project:";
 
 export function experienceMarker(portfolioId: number): string {
   return `${EXPERIENCE_MARKER_PREFIX}${portfolioId}`;

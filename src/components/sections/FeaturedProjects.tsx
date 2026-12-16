@@ -4,7 +4,7 @@ import { siteContent } from "@/content/site";
 import type { Project } from "@/content/types";
 import { useScrollReveal } from "@/hooks/use-anime";
 import { getFeaturedProjects } from "@/lib/projects";
-import { trackPraxisProjectClickIfNeeded, trackProjectReadmeOpen } from "@/lib/analytics";
+import { trackDemoProjectClickIfNeeded, trackProjectReadmeOpen } from "@/lib/analytics";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectReadmeModal } from "@/components/ProjectReadmeModal";
 import { contentPanelClass } from "@/lib/panel";
@@ -27,7 +27,7 @@ export function FeaturedProjects({ className, limit = 4, compact = false }: Feat
 
   const handleOpenReadme = (project: Project, event: React.MouseEvent<HTMLButtonElement>) => {
     trackProjectReadmeOpen(project.slug, event);
-    trackPraxisProjectClickIfNeeded(project.slug, "readme", project.slug, event);
+    trackDemoProjectClickIfNeeded(project.slug, "readme", project.slug, event);
     setModalProject(project);
   };
 

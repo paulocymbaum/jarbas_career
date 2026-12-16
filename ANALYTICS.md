@@ -58,7 +58,7 @@ journey: `visit_id` (UUID per tab session, in `sessionStorage`), `event_index`
 | `section_view` / `section_engaged` | semantic | `/` main sections | `section`, `order` / `seconds` |
 | `resume_download` | semantic | `/` resumes menu | per profile |
 | `github_navigation` | semantic | `/` footer/projects | — |
-| `profile_deep_link`, `skills_drawer_open`, `article_open`, `project_readme_open`, `filter_change`, `praxis_project_click` | semantic | `/` recruiter features | per feature |
+| `profile_deep_link`, `skills_drawer_open`, `article_open`, `project_readme_open`, `filter_change`, `demo_project_click` | semantic | `/` recruiter features | per feature |
 
 Semantic events mark the native click (`__semanticAnalytics`) so the auto
 `element_click` never double-counts them.

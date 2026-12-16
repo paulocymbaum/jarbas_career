@@ -87,7 +87,7 @@ Em **CI**, o banco é recriado a partir de `schema.sql` + `seed.sql`; o artefato
 ## 4. Layout de diretórios
 
 ```
-portfolio-cv/
+jarbas_career/
 ├── BACKEND.md                 ← este documento
 ├── ARCHITECTURE.md            ← schema e queries de referência
 ├── data/

@@ -52,7 +52,7 @@ export async function fetchContributionCalendar(token) {
     headers: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
-      "User-Agent": "portfolio-cv-sync",
+      "User-Agent": "jarbas_career-sync",
     },
     body: JSON.stringify({
       query: CONTRIBUTION_QUERY,

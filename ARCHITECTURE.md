@@ -360,7 +360,7 @@ SQLite 3.38+ `json_group_array` keeps the build script small; alternatively, run
 ## 7. Repository layout
 
 ```
-portfolio-cv/
+jarbas_career/
 ├── DESIGN.md
 ├── ARCHITECTURE.md          ← this file
 ├── index.html               ← Vite entry (main CV)

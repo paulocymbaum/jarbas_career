@@ -366,28 +366,19 @@ certSql +=
     .join(",\n") + ";\n\n";
 
 const projects = `INSERT INTO project (id, title, slug, description, gradient, featured, sort_order) VALUES
-  (1, 'AI Agent System Template', 'ai-agent-system-template', 'Reusable template for building multi-agent AI systems with structured workflows and tool integration.', 'from-violet-900 via-purple-600 to-fuchsia-400', 1, 0),
-  (2, 'Prompt-to-App Product Investigator', 'prompt-to-app-product-investigator', 'AI-powered tool that investigates product ideas and maps them to implementable app architectures.', 'from-indigo-950 via-indigo-600 to-indigo-300', 1, 1),
-  (3, 'AI ChatBot UI', 'ai-chatbot-ui', 'Frontend interface for conversational AI with streaming responses and context management.', 'from-slate-800 via-blue-600 to-blue-300', 0, 2),
-  (4, 'AI Code Editor', 'ai-code-editor', 'Experimental AI-assisted code editor exploring LLM-driven development workflows.', 'from-rose-950 via-rose-600 to-orange-400', 0, 3),
-  (5, 'Next.js Portfolio', 'nextjs-portfolio', 'Personal portfolio site built with Next.js, showcasing projects and professional experience.', 'from-teal-900 via-teal-600 to-teal-300', 0, 4),
-  (6, 'React Project Template', 'react-project-template', 'Opinionated React project starter with tooling and conventions for fast product development.', 'from-slate-900 via-slate-600 to-slate-300', 0, 5);
+  (1, 'Sample Project Alpha', 'sample-project-alpha', 'Open-source sample project — replace with your own project story, links, and stack.', 'from-emerald-900 via-emerald-600 to-teal-300', 1, 0),
+  (2, 'Sample Project Beta', 'sample-project-beta', 'AI-powered sample tool — describe what it does and the outcome it delivered.', 'from-violet-900 via-purple-600 to-fuchsia-400', 1, 1),
+  (3, 'YourCompany App', 'your-company-app', 'Private client/product project (NDA) — describe scope, scale, and your role without confidential details.', 'from-cyan-900 via-cyan-600 to-sky-300', 0, 2);
 
 INSERT INTO project_link (project_id, kind, url, sort_order) VALUES
-  (1, 'github', 'https://github.com/your-username/ai_agent_system_template', 0),
-  (2, 'github', 'https://github.com/your-username/prompt-to-app-product-investigator', 0),
-  (3, 'github', 'https://github.com/your-username/AIChatBot_ui', 0),
-  (4, 'github', 'https://github.com/your-username/AI_code_editor', 0),
-  (5, 'github', 'https://github.com/your-username/nextjs-portfolio', 0),
-  (6, 'github', 'https://github.com/your-username/react-project-template', 0);
+  (1, 'github', 'https://github.com/your-username/your-repo', 0),
+  (2, 'github', 'https://github.com/your-username/your-repo-two', 0),
+  (3, 'github', 'https://github.com/your-org/your-company-repo', 0);
 
 INSERT INTO project_tech (project_id, label, sort_order) VALUES
-  (1, 'Python', 0), (1, 'LangChain', 1), (1, 'AI Agents', 2),
-  (2, 'TypeScript', 0), (2, 'LLMs', 1), (2, 'Product Discovery', 2),
-  (3, 'React', 0), (3, 'TypeScript', 1),
-  (4, 'TypeScript', 0), (4, 'LLMs', 1), (4, 'Cursor', 2),
-  (5, 'Next.js', 0), (5, 'React', 1),
-  (6, 'React', 0), (6, 'TypeScript', 1);`;
+  (1, 'TypeScript', 0), (1, 'React', 1), (1, 'Vite', 2),
+  (2, 'Python', 0), (2, 'FastAPI', 1), (2, 'LLMs', 2),
+  (3, 'React', 0), (3, 'TypeScript', 1);`;
 
 const linkedinDump = fs.readFileSync(
   path.join(root, "db", "linkedin-profile.txt"),

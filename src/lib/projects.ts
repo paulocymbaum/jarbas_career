@@ -6,7 +6,7 @@ const PLACEHOLDER_README_MARKERS = new Set([
   "# placeholder",
 ]);
 
-export const OPEN_TAG_SLUGS = new Set(["praxis", "ed-tech-system-mcp"]);
+export const OPEN_TAG_SLUGS = new Set(["sample-project-alpha"]);
 
 export function isDisplayableProject(project: Project): boolean {
   const readme = projectReadmes[project.slug]?.trim();

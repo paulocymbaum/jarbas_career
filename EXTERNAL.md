@@ -446,7 +446,7 @@ Local-only integration that reads `portfolio.db` and pushes **experience** and *
 | `project` | Other experience (subject + description) | `addFreelancerOtherExperience` / `update…` |
 | Title, overview, skills, portfolio gallery | — | Not writable via public API |
 
-Projects are mapped to **Other experience** because Upwork does not expose portfolio-project write mutations. Each entry includes tech stack, links, and a hidden marker (`portfolio-cv:project:<slug>`) for idempotent re-sync.
+Projects are mapped to **Other experience** because Upwork does not expose portfolio-project write mutations. Each entry includes tech stack, links, and a hidden marker (`jarbas_career:project:<slug>`) for idempotent re-sync.
 
 ### Prerequisites
 

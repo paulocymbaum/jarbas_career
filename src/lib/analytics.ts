@@ -312,24 +312,24 @@ export function trackGithubNavigation(
   track("github_navigation", { url, source: analyticsSource }, source);
 }
 
-export const PRAXIS_PROJECT_SLUG = "praxis";
+export const DEMO_PROJECT_SLUG = "sample-project-alpha";
 
-export function trackPraxisProjectClick(
+export function trackDemoProjectClick(
   action: string,
   url: string,
   source?: TrackSource,
 ): void {
-  track("praxis_project_click", { action, url }, source);
+  track("demo_project_click", { action, url }, source);
 }
 
-export function trackPraxisProjectClickIfNeeded(
+export function trackDemoProjectClickIfNeeded(
   projectSlug: string,
   action: string,
   url: string,
   source?: TrackSource,
 ): void {
-  if (projectSlug === PRAXIS_PROJECT_SLUG) {
-    trackPraxisProjectClick(action, url, source);
+  if (projectSlug === DEMO_PROJECT_SLUG) {
+    trackDemoProjectClick(action, url, source);
   }
 }
 

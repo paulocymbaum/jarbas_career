@@ -5,7 +5,7 @@ import { siteContent } from "@/content/site";
 import type { Project } from "@/content/types";
 import { classifyProjectDomains, type SkillDomain } from "@/lib/skill-domains";
 import { OPEN_TAG_SLUGS } from "@/lib/projects";
-import { trackOutbound, trackPraxisProjectClickIfNeeded } from "@/lib/analytics";
+import { trackOutbound, trackDemoProjectClickIfNeeded } from "@/lib/analytics";
 import { ProjectGithubLink } from "@/components/ProjectGithubLink";
 import { BentoCard, StatusPill } from "@/components/bento";
 import { TechChip } from "@/components/bento/TechChip";
@@ -260,7 +260,7 @@ function ProjectActions({
                 aria-label={`${link.label ?? "Demo"}, opens in new tab`}
                 onClick={(event) => {
                   trackOutbound("demo", link.url, event);
-                  trackPraxisProjectClickIfNeeded(project.slug, "demo", link.url, event);
+                  trackDemoProjectClickIfNeeded(project.slug, "demo", link.url, event);
                 }}
               >
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -280,7 +280,7 @@ function ProjectActions({
             aria-label={`${link.label ?? linkLabels[link.kind]}, opens in new tab`}
             onClick={(event) => {
               trackOutbound(link.kind, link.url, event);
-              trackPraxisProjectClickIfNeeded(project.slug, link.kind, link.url, event);
+              trackDemoProjectClickIfNeeded(project.slug, link.kind, link.url, event);
             }}
           >
             <ExternalLink className="h-3.5 w-3.5" />

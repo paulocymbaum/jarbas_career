@@ -1,5 +1,5 @@
 import { ExternalLink, Github } from "lucide-react";
-import { trackGithubNavigation, trackPraxisProjectClickIfNeeded } from "@/lib/analytics";
+import { trackGithubNavigation, trackDemoProjectClickIfNeeded } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 type ProjectGithubLinkProps = {
@@ -64,7 +64,7 @@ export function ProjectGithubLink({
       onClick={(event) => {
         trackGithubNavigation(url, analyticsSource, event);
         if (projectSlug) {
-          trackPraxisProjectClickIfNeeded(projectSlug, "github", url, event);
+          trackDemoProjectClickIfNeeded(projectSlug, "github", url, event);
         }
       }}
     >

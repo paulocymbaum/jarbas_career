@@ -3,7 +3,7 @@ import { siteContent } from "@/content/site";
 import type { Project } from "@/content/types";
 import { isDisplayableProject, sortProjects } from "@/lib/projects";
 import { classifyProjectDomains, type SkillDomainId } from "@/lib/skill-domains";
-import { trackPraxisProjectClickIfNeeded, trackProjectReadmeOpen } from "@/lib/analytics";
+import { trackDemoProjectClickIfNeeded, trackProjectReadmeOpen } from "@/lib/analytics";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectReadmeModal } from "@/components/ProjectReadmeModal";
 import { RoleSwitcher, type RoleSwitcherItem } from "@/components/bento";
@@ -32,7 +32,7 @@ export function Projects() {
 
   const handleOpenReadme = (project: Project, event: React.MouseEvent<HTMLButtonElement>) => {
     trackProjectReadmeOpen(project.slug, event);
-    trackPraxisProjectClickIfNeeded(project.slug, "readme", project.slug, event);
+    trackDemoProjectClickIfNeeded(project.slug, "readme", project.slug, event);
     setModalProject(project);
   };
 
